@@ -1,0 +1,92 @@
+.App {
+  background: linear-gradient(135deg, #439feb 0%, #16df52 50%, #439feb 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+  min-height: 100vh;
+  color: white;
+  padding-top: 200px;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(180deg, rgba(15, 30, 46, 0.98) 0%, rgba(15, 30, 46, 0.95) 100%);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.slider-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 20px 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.content-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 30px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.next-section {
+  margin-top: 20px;
+}
+
+.next-section h3 {
+  color: white;
+  font-size: 14px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 1024px) {
+  .content-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-container {
+    padding: 20px 10px;
+  }
+  
+  .sidebar {
+    flex-direction: column;
+  }
+}

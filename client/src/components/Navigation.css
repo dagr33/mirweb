@@ -1,0 +1,71 @@
+.navigation {
+  background: transparent;
+  padding: 0 40px;
+  border-bottom: 1px solid rgba(100, 200, 255, 0.15);
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  padding: 0;
+  margin: 0;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+.nav-item a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 18px 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s;
+  border-bottom: 2px solid transparent;
+  position: relative;
+}
+
+.nav-item a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(100, 200, 255, 0.8), rgba(59, 130, 246, 0.8));
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 10px rgba(100, 200, 255, 0.5);
+}
+
+.nav-item a:hover::after {
+  width: 100%;
+}
+
+.nav-item a:hover {
+  color: white;
+  text-shadow: 0 0 10px rgba(100, 200, 255, 0.5);
+}
+
+.nav-item:first-child a {
+  color: white;
+}
+
+.nav-item:first-child a::after {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .navigation {
+    padding: 0 20px;
+  }
+  
+  .nav-list {
+    gap: 20px;
+  }
+}

@@ -1,0 +1,106 @@
+.article-card {
+  background: linear-gradient(135deg, rgba(30, 58, 95, 0.3) 0%, rgba(15, 30, 46, 0.3) 100%);
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid rgba(100, 200, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.article-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(100, 200, 255, 0.2);
+}
+
+.article-card-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(30, 58, 95, 0.6) 100%);
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(100, 200, 255, 0.2) 100%);
+  position: relative;
+}
+
+.card-image-placeholder::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+}
+
+.article-card-content {
+  padding: 20px;
+}
+
+.article-card-title {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0 0 10px 0;
+  color: white;
+  font-weight: 400;
+}
+
+.article-card-excerpt {
+  color: white;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.article-card-meta {
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+/* Horizontal layout for "Next" section */
+.article-card.horizontal {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+}
+
+.article-card.horizontal .article-card-image {
+  height: 100%;
+  min-height: 150px;
+}
+
+.article-card.horizontal .article-card-content {
+  padding: 20px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.article-card.horizontal .article-card-title {
+  font-size: 22px;
+}
+
+@media (max-width: 768px) {
+  .article-card.horizontal {
+    grid-template-columns: 1fr;
+  }
+  
+  .article-card.horizontal .article-card-image {
+    height: 200px;
+  }
+}
